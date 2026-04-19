@@ -1,0 +1,32 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - infra.oci-instance-operator-ex.com
+  resources:
+  - ociinstances
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - infra.oci-instance-operator-ex.com
+  resources:
+  - ociinstances/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - infra.oci-instance-operator-ex.com
+  resources:
+  - ociinstances/status
+  verbs:
+  - get
+  - patch
+  - update

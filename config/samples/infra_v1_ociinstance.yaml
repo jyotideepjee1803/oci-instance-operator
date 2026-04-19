@@ -1,0 +1,14 @@
+apiVersion: infra.oci-instance-operator-ex.com/v1
+kind: OCIInstance
+metadata:
+  labels:
+    app.kubernetes.io/name: oci-instance-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: ociinstance-sample
+spec:
+  compartmentId: "ocid1.compartment..."
+  availabilityDomain: "AD-1"
+  shape: "VM.Standard.E4.Flex"
+  imageId: "ocid1.image..."
+  subnetId: "ocid1.subnet..."
+  displayName: "sample-instance"
